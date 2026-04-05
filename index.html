@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy – Chicken Run: Survival Rush</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700&display=swap');
+
+  :root {
+    --sky: #E6F4FE;
+    --sky-dark: #b8dff8;
+    --sun: #FFD94A;
+    --grass: #5DBB63;
+    --grass-dark: #3d8f42;
+    --chicken: #FF8C42;
+    --chicken-dark: #e06a1a;
+    --text: #1a2e1a;
+    --text-muted: #4a6741;
+    --card: #ffffffcc;
+    --card-border: #c8e8c8;
+    --accent: #FF5C5C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sky);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated sky background */
+  .sky-bg {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #c8e8ff 0%, #e6f4fe 50%, #d4f0c0 100%);
+    z-index: 0;
+  }
+
+  .cloud {
+    position: fixed;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.7;
+    animation: float-cloud linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  .cloud-1 { width: 120px; height: 35px; top: 8%; animation-duration: 35s; animation-delay: 0s; left: -150px; }
+  .cloud-1::before { width: 60px; height: 55px; top: -30px; left: 15px; }
+  .cloud-1::after { width: 45px; height: 45px; top: -20px; left: 50px; }
+  .cloud-2 { width: 80px; height: 25px; top: 18%; animation-duration: 50s; animation-delay: -20s; left: -100px; opacity: 0.5; }
+  .cloud-2::before { width: 40px; height: 38px; top: -22px; left: 10px; }
+  .cloud-2::after { width: 30px; height: 30px; top: -14px; left: 35px; }
+  .cloud-3 { width: 150px; height: 40px; top: 4%; animation-duration: 45s; animation-delay: -10s; left: -180px; opacity: 0.6; }
+  .cloud-3::before { width: 70px; height: 65px; top: -38px; left: 20px; }
+  .cloud-3::after { width: 55px; height: 50px; top: -28px; left: 65px; }
+
+  @keyframes float-cloud {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 200px)); }
+  }
+
+  /* Ground strip */
+  .ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(180deg, var(--grass) 0%, var(--grass-dark) 100%);
+    z-index: 1;
+  }
+  .ground::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0; right: 0;
+    height: 24px;
+    background: radial-gradient(ellipse 20px 12px at 10px 12px, var(--grass) 70%, transparent 71%),
+                radial-gradient(ellipse 20px 12px at 30px 12px, var(--grass) 70%, transparent 71%),
+                radial-gradient(ellipse 20px 12px at 50px 12px, var(--grass) 70%, transparent 71%);
+    background-size: 40px 24px;
+  }
+
+  /* Main content */
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 120px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: drop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .chicken-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 12px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .game-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--chicken-dark);
+    text-shadow: 3px 3px 0 var(--sun), 5px 5px 0 #e8a020;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .page-subtitle {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--grass-dark);
+    margin-top: 6px;
+  }
+
+  .last-updated {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--sun);
+    color: #7a4a00;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 2px solid #e8a020;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(93,187,99,0.1), 0 1px 0 white inset;
+    animation: slide-up 0.5s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.15s; }
+  .card:nth-child(3) { animation-delay: 0.2s; }
+  .card:nth-child(4) { animation-delay: 0.25s; }
+  .card:nth-child(5) { animation-delay: 0.3s; }
+  .card:nth-child(6) { animation-delay: 0.35s; }
+  .card:nth-child(7) { animation-delay: 0.4s; }
+  .card:nth-child(8) { animation-delay: 0.45s; }
+
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-dark) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--sky-dark);
+  }
+
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    color: var(--chicken-dark);
+  }
+
+  .card p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #2d4a2d;
+    margin-bottom: 10px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+  }
+  .card ul li {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #2d4a2d;
+    padding: 4px 0 4px 24px;
+    position: relative;
+  }
+  .card ul li::before {
+    content: '🐾';
+    position: absolute;
+    left: 0;
+    font-size: 13px;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cc 100%);
+    border: 2px solid var(--sun);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #7a4a00;
+  }
+  .highlight-box::before { content: '⭐ '; }
+
+  /* No data badge */
+  .no-data-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--grass) 0%, var(--grass-dark) 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin: 8px 0;
+  }
+
+  /* Contact card special */
+  .contact-card {
+    background: linear-gradient(135deg, var(--chicken) 0%, var(--chicken-dark) 100%);
+    border-color: var(--chicken-dark);
+    color: white;
+  }
+  .contact-card .card-title { color: white; }
+  .contact-card p { color: rgba(255,255,255,0.95); }
+  .contact-card a {
+    color: var(--sun);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .contact-card a:hover { text-decoration: underline; }
+  .contact-card .card-icon {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .card { padding: 20px 18px; }
+    .card-title { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky-bg"></div>
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+<div class="cloud cloud-3"></div>
+<div class="ground"></div>
+
+<div class="page">
+
+  <div class="header">
+    <span class="chicken-icon">🐔</span>
+    <div class="game-title">Chicken Run<br>Survival Rush</div>
+    <div class="page-subtitle">Privacy Policy</div>
+    <span class="last-updated">Last Updated: April 5, 2026</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👋</div>
+      <div class="card-title">Introduction</div>
+    </div>
+    <p>Welcome to <strong>Chicken Run: Survival Rush</strong>! This Privacy Policy explains how Catops ("we", "us", or "our") handles information when you play our game. We are committed to protecting your privacy and being transparent about our practices.</p>
+    <p>By downloading or playing Chicken Run: Survival Rush, you agree to this Privacy Policy.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Information We Collect</div>
+    </div>
+    <div class="no-data-badge">✅ We do NOT collect personal data</div>
+    <p>Chicken Run: Survival Rush does <strong>not</strong> require account registration or login. We do not knowingly collect any personally identifiable information such as your name, email address, or phone number.</p>
+    <p>The game may automatically collect limited technical data to ensure it functions correctly:</p>
+    <ul>
+      <li>Device type and operating system version</li>
+      <li>App crash reports and performance data</li>
+      <li>General gameplay statistics (scores, levels reached)</li>
+    </ul>
+    <div class="highlight-box">This data is anonymous and cannot be used to identify you personally.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🧒</div>
+      <div class="card-title">Children's Privacy</div>
+    </div>
+    <p>Chicken Run: Survival Rush is a family-friendly game suitable for all ages. We do <strong>not</strong> knowingly collect any personal information from children under the age of 13.</p>
+    <p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately at the email below and we will take steps to delete such information.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📢</div>
+      <div class="card-title">Advertising</div>
+    </div>
+    <div class="no-data-badge">✅ No ads in this game</div>
+    <p>Chicken Run: Survival Rush does <strong>not</strong> display any third-party advertisements. We do not use any advertising SDKs or ad networks, and no advertising-related data is collected or shared.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <div class="card-title">Third-Party Services</div>
+    </div>
+    <p>Our game may use the following trusted third-party services to support app functionality:</p>
+    <ul>
+      <li><strong>Google Play Services</strong> — for app distribution and updates</li>
+      <li><strong>Expo / React Native</strong> — the framework powering the app</li>
+    </ul>
+    <p>These services have their own privacy policies. We encourage you to review them. We do not share any personal data with these services beyond what is necessary for app operation.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">💾</div>
+      <div class="card-title">Data Storage</div>
+    </div>
+    <p>Any game progress and settings (such as high scores and preferences) are stored <strong>locally on your device only</strong>. This data never leaves your device and is not transmitted to our servers.</p>
+    <p>You can clear this data at any time by uninstalling the app.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔒</div>
+      <div class="card-title">Security</div>
+    </div>
+    <p>We take the security of any data seriously. Since we collect minimal data and store game data locally on your device, the risk to your personal information is very low.</p>
+    <p>We regularly review our practices to ensure your privacy is protected.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📝</div>
+      <div class="card-title">Changes to This Policy</div>
+    </div>
+    <p>We may update this Privacy Policy from time to time. Any changes will be reflected with an updated "Last Updated" date at the top of this page. We encourage you to review this policy periodically.</p>
+    <p>Continued use of the game after any changes constitutes your acceptance of the updated policy.</p>
+  </div>
+
+  <div class="card contact-card">
+    <div class="card-header">
+      <div class="card-icon">✉️</div>
+      <div class="card-title">Contact Us</div>
+    </div>
+    <p>If you have any questions or concerns about this Privacy Policy or our privacy practices, please don't hesitate to reach out:</p>
+    <p><strong>Developer:</strong> CatOps<br>
+    <strong>App:</strong> Chicken Run: Survival Rush<br>
+    <strong>Package:</strong> com.catops.chickenrun<br>
+    <strong>Email:</strong> <a href="mailto:privacy@catops.com">bsirinath@gmail.com</a></p>
+    <p style="margin-top:12px; font-size:13px; opacity:0.85;">We aim to respond to all inquiries within 48 hours. 🐔</p>
+  </div>
+
+  <div class="footer">
+    © 2026 CatOps · Chicken Run: Survival Rush · All Rights Reserved
+  </div>
+
+</div>
+
+</body>
+</html>
